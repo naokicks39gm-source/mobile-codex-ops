@@ -10,6 +10,15 @@ Role = Literal["owner", "admin", "member"]
 Priority = Literal["high", "normal", "low"]
 TaskAction = Literal["create", "update", "review"]
 TaskStatus = Literal["queued", "running", "done", "failed"]
+AuditSource = Literal["web", "slack", "system"]
+SlackSeverity = Literal["info", "error"]
+SlackErrorCode = Literal[
+    "invalid_signature",
+    "unauthorized_role",
+    "subscription_blocked",
+    "invalid_command",
+    "tenant_mismatch",
+]
 
 
 @dataclass(frozen=True)
@@ -45,6 +54,8 @@ class AuditEvent:
     result: Literal["success", "failure"]
     timestamp: datetime
     hash: str
+    source: AuditSource = "web"
+    source_ref: str | None = None
 
 
 @dataclass(frozen=True)
@@ -57,6 +68,42 @@ class TaskRequest:
     acceptance_criteria: list[str]
     status: TaskStatus
     notes: str | None = None
+
+
+@dataclass(frozen=True)
+class SlackCommandRequest:
+    team_id: str
+    channel_id: str
+    user_id: str
+    command: str
+    text: str
+    trigger_id: str
+    timestamp: int
+
+
+@dataclass(frozen=True)
+class SlackAck:
+    ok: bool
+    accepted: bool
+    task_id: str | None
+    error_code: SlackErrorCode | None
+    message: str
+
+
+@dataclass(frozen=True)
+class SlackResultMessage:
+    channel_id: str
+    text: str
+    task_id: str
+    severity: SlackSeverity
+
+
+@dataclass(frozen=True)
+class SlackPublishRequest:
+    channel_id: str
+    text: str
+    task_id: str
+    severity: SlackSeverity
 
 
 def is_valid_transition(previous: TaskStatus, new: TaskStatus) -> bool:
