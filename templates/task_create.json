@@ -1,0 +1,13 @@
+{
+  "task_id": "task-create-sample-001",
+  "requested_at": "2026-02-13T00:00:00Z",
+  "priority": "high",
+  "action": "create",
+  "target_paths": ["apps/api", "packages/shared"],
+  "acceptance_criteria": [
+    "required files are generated",
+    "tests pass"
+  ],
+  "status": "queued",
+  "notes": "create workflow template"
+}

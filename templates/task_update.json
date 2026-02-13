@@ -1,0 +1,13 @@
+{
+  "task_id": "task-update-sample-001",
+  "requested_at": "2026-02-13T00:00:00Z",
+  "priority": "normal",
+  "action": "update",
+  "target_paths": ["apps/web/index.html"],
+  "acceptance_criteria": [
+    "ui change is visible",
+    "no contract break"
+  ],
+  "status": "queued",
+  "notes": "update workflow template"
+}

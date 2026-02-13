@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Codex Ops</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --primary: #0c6cf2;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --ok: #0f9d58;
+      --warn: #f59e0b;
+      --err: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top right, #dbeafe 0%, var(--bg) 55%);
+    }
+    .wrap { max-width: 840px; margin: 0 auto; padding: 16px; }
+    .card {
+      background: var(--panel);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(12, 108, 242, 0.1);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 4px 0 10px; font-size: 22px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pill { display: inline-block; border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+    .queued { background: #e5edff; color: #1d4ed8; }
+    .running { background: #fff7e6; color: #b45309; }
+    .done { background: #e8f7ee; color: var(--ok); }
+    .failed { background: #fde8e8; color: var(--err); }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1>Mobile Codex Ops</h1>
+      <p class="muted">スマホ指示キューの監視UI（雛形）</p>
+    </section>
+    <section class="card grid">
+      <article>
+        <h2>Task Queue</h2>
+        <p><span class="pill queued">queued</span> 2</p>
+        <p><span class="pill running">running</span> 1</p>
+      </article>
+      <article>
+        <h2>Run Health</h2>
+        <p><span class="pill done">done</span> 14</p>
+        <p><span class="pill failed">failed</span> 0</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

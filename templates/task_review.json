@@ -1,0 +1,13 @@
+{
+  "task_id": "task-review-sample-001",
+  "requested_at": "2026-02-13T00:00:00Z",
+  "priority": "low",
+  "action": "review",
+  "target_paths": ["apps/api/service.py", "tests"],
+  "acceptance_criteria": [
+    "review findings are documented",
+    "critical issues are flagged"
+  ],
+  "status": "queued",
+  "notes": "review workflow template"
+}
