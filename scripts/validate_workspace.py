@@ -26,6 +26,10 @@ REQUIRED_FILES = [
     ".gitignore",
     "scripts/run_parallel_lanes.py",
     "scripts/validate_workspace.py",
+    "apps/api/slack_api.py",
+    "apps/api/slack_queue.py",
+    "packages/shared/slack_command.py",
+    "packages/shared/slack_publish.py",
 ]
 
 TEMPLATE_FILES = [
@@ -75,7 +79,7 @@ def run_tests() -> int:
 
 
 def run_parallel_check() -> int:
-    cmd = [sys.executable, "scripts/run_parallel_lanes.py", "--run-id", "validation-run"]
+    cmd = [sys.executable, "scripts/run_parallel_lanes.py", "--run-id", "validation-run", "--source", "system"]
     return subprocess.run(cmd, cwd=ROOT).returncode
 
 
